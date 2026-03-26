@@ -1,0 +1,277 @@
+:root {
+  --bg: #e9dcc8;
+  --panel: rgba(255, 248, 236, 0.9);
+  --panel-strong: #fff8ec;
+  --ink: #2e2218;
+  --muted: #7d6756;
+  --accent: #ad3b2e;
+  --accent-dark: #82281f;
+  --gold: #caa46a;
+  --line: #8d5b2e;
+  --shadow: 0 20px 60px rgba(71, 42, 18, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Serif SC", serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top, rgba(255, 238, 212, 0.88), transparent 36%),
+    linear-gradient(135deg, #d8c2a5 0%, #eedfca 50%, #d4b792 100%);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(81, 45, 15, 0.06), rgba(81, 45, 15, 0.02)),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 18px,
+      rgba(122, 73, 26, 0.04) 18px,
+      rgba(122, 73, 26, 0.04) 36px
+    );
+  pointer-events: none;
+}
+
+.app-shell {
+  position: relative;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 36px 20px 52px;
+}
+
+.hero {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(40px, 8vw, 76px);
+  line-height: 0.98;
+}
+
+.hero-copy {
+  max-width: 720px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.control-panel,
+.status-card,
+.side-card,
+.panel-card {
+  background: var(--panel);
+  border: 1px solid rgba(141, 91, 46, 0.14);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.control-panel {
+  display: grid;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 28px;
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tab,
+.primary-btn,
+.ghost-btn,
+select,
+input {
+  font: inherit;
+}
+
+.tab,
+.primary-btn,
+.ghost-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.tab {
+  background: rgba(157, 118, 68, 0.12);
+  color: var(--ink);
+}
+
+.tab.active,
+.primary-btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #fff7ef;
+}
+
+.ghost-btn {
+  background: rgba(255, 255, 255, 0.44);
+  color: var(--ink);
+}
+
+.tab:hover,
+.primary-btn:hover,
+.ghost-btn:hover {
+  transform: translateY(-1px);
+}
+
+.panel-card {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 22px;
+}
+
+.hidden {
+  display: none;
+}
+
+.inline-fields,
+.inline-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  min-width: 180px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+select,
+input {
+  border-radius: 14px;
+  border: 1px solid rgba(141, 91, 46, 0.22);
+  background: var(--panel-strong);
+  padding: 12px 14px;
+  color: var(--ink);
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.battlefield {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(320px, 760px) minmax(240px, 300px);
+  gap: 20px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+.status-card,
+.side-card {
+  border-radius: 28px;
+  padding: 20px;
+}
+
+.label {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#modeLabel,
+#turnLabel,
+#statusLabel,
+#onlineLabel,
+#lastMoveLabel {
+  margin: 0 0 18px;
+  font-size: 24px;
+}
+
+.board-wrap {
+  padding: 24px;
+  border-radius: 36px;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 241, 0.92), rgba(231, 211, 180, 0.95)),
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.66), transparent 48%);
+  box-shadow: var(--shadow);
+}
+
+#board {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+}
+
+.move-list {
+  margin: 0;
+  padding-left: 20px;
+  max-height: 400px;
+  overflow: auto;
+}
+
+.move-list li {
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+@media (max-width: 1180px) {
+  .battlefield {
+    grid-template-columns: 1fr;
+  }
+
+  .status-card,
+  .side-card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 780px) {
+  .app-shell {
+    padding: 24px 12px 40px;
+  }
+
+  .control-panel,
+  .status-card,
+  .side-card,
+  .board-wrap {
+    border-radius: 22px;
+  }
+
+  .status-card,
+  .side-card {
+    grid-template-columns: 1fr;
+  }
+
+  .board-wrap {
+    padding: 12px;
+  }
+
+  #modeLabel,
+  #turnLabel,
+  #statusLabel,
+  #onlineLabel,
+  #lastMoveLabel {
+    font-size: 20px;
+  }
+}

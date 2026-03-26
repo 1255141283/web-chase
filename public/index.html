@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>象棋对战</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Chinese Chess Arena</p>
+        <h1>象棋对战游戏</h1>
+        <p class="hero-copy">
+          支持本地双人、房间联机和基础人机模式。点选棋子后再点目标位置即可落子。
+        </p>
+      </section>
+
+      <section class="control-panel">
+        <div class="mode-tabs" id="modeTabs">
+          <button class="tab active" data-mode="local">本地双人</button>
+          <button class="tab" data-mode="ai">人机对战</button>
+          <button class="tab" data-mode="online">联机房间</button>
+        </div>
+
+        <div class="panel-card" id="modeLocal">
+          <p>同屏轮流下棋，红方先手。</p>
+          <button class="primary-btn" id="restartLocal">重新开始</button>
+        </div>
+
+        <div class="panel-card hidden" id="modeAi">
+          <div class="inline-fields">
+            <label>
+              你的阵营
+              <select id="aiSide">
+                <option value="red">红方先手</option>
+                <option value="black">黑方后手</option>
+              </select>
+            </label>
+            <label>
+              AI 深度
+              <select id="aiDepth">
+                <option value="1">简单</option>
+                <option value="2" selected>普通</option>
+                <option value="3">困难</option>
+              </select>
+            </label>
+          </div>
+          <button class="primary-btn" id="restartAi">开始人机对战</button>
+        </div>
+
+        <div class="panel-card hidden" id="modeOnline">
+          <div class="inline-fields">
+            <label>
+              昵称
+              <input id="playerName" maxlength="16" placeholder="玩家" />
+            </label>
+            <label>
+              房间号
+              <input id="roomId" maxlength="24" placeholder="例如 6688" />
+            </label>
+          </div>
+          <div class="inline-actions">
+            <button class="primary-btn" id="createRoom">创建房间</button>
+            <button class="primary-btn" id="joinRoom">加入房间</button>
+            <button class="ghost-btn" id="copyRoomLink">复制房间链接</button>
+          </div>
+          <p class="hint">点击“创建房间”会自动生成房间号并进入房间；输入已有房间号后可直接加入。</p>
+        </div>
+      </section>
+
+      <section class="battlefield">
+        <div class="status-card">
+          <div>
+            <p class="label">当前模式</p>
+            <p id="modeLabel">本地双人</p>
+          </div>
+          <div>
+            <p class="label">轮到</p>
+            <p id="turnLabel">红方</p>
+          </div>
+          <div>
+            <p class="label">状态</p>
+            <p id="statusLabel">等待落子</p>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <canvas id="board" width="720" height="800"></canvas>
+        </div>
+
+        <div class="side-card">
+          <div>
+            <p class="label">联机信息</p>
+            <p id="onlineLabel">未加入房间</p>
+          </div>
+          <div class="inline-actions">
+            <button class="ghost-btn" id="resetMatch">重置对局</button>
+            <button class="primary-btn hidden" id="rematchButton">再来一局</button>
+          </div>
+          <div>
+            <p class="label">最近一步</p>
+            <p id="lastMoveLabel">暂无</p>
+          </div>
+          <div>
+            <p class="label">对局记录</p>
+            <ol id="moveList" class="move-list"></ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/game.js"></script>
+  </body>
+  </html>
